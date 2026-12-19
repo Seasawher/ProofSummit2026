@@ -1,0 +1,169 @@
+/* 4:3, 1400 × 1050. 見本 https://speakerdeck.com/inoueasei/slide-aa115490-ea99-4286-9de2-40794f4e861f */
+/* Google Fonts Noto Sans JP v57・DejaVu Sans Mono 2.37 を WOFF2 に変換。ライセンスは fonts/ に同梱。 */
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("fonts/NotoSansJP.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DejaVu Sans Mono";
+  src: url("fonts/DejaVuSansMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --navy: #003a6c;
+  --r-link-color: #1565c0;
+  --r-main-font: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --r-code-font: "DejaVu Sans Mono", Consolas, var(--r-main-font);
+  --r-background-color: #fff;
+  --r-main-color: #000;
+  --page-inset: 55px 80px 82px;
+}
+
+.reveal-viewport { background: #1b1b1b; }
+.reveal {
+  font: 400 46px/1.38 var(--r-main-font);
+  color: var(--r-main-color);
+  line-break: strict;
+}
+
+.reveal .slides section:not(.stack) {
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--page-inset);
+  background: var(--r-background-color);
+  text-align: left;
+}
+
+.reveal h2 {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--navy);
+  margin-bottom: 52px;
+}
+
+.reveal h3 { font-weight: 700; color: var(--navy); }
+.reveal strong, .reveal a { color: var(--r-link-color); font-weight: 700; }
+.reveal em { font-style: italic; }
+.reveal .slides section > :is(p, ul, ol) + :is(p, ul, ol) { margin-top: 25px; }
+.reveal ul, .reveal ol { padding-left: .84em; }
+.reveal ul { list-style-type: "•  "; }
+.reveal li::marker { color: var(--navy); }
+.reveal ul ul { list-style-type: "‣  "; }
+
+/* 本文ページの下端に、短い演題とイベント名を左右に分けて置く。 */
+.reveal .slides section::before,
+.reveal .slides section::after {
+  position: absolute;
+  bottom: 0;
+  box-sizing: border-box;
+  width: calc(50% - 80px);
+  padding-inline: 14px;
+  border-top: 7px solid;
+  font-size: 32px;
+  line-height: 44px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reveal .slides section::before {
+  content: var(--talk);
+  left: 80px;
+  text-align: right;
+  border-color: #809db6;
+}
+
+.reveal .slides section::after {
+  content: var(--event);
+  right: 80px;
+  text-align: left;
+  border-color: #ccd8e2;
+}
+
+.reveal .slides section:is(.stack, [data-state~="cover"], [data-state~="divider"])::before,
+.reveal .slides section:is(.stack, [data-state~="cover"], [data-state~="divider"])::after {
+  content: none;
+}
+
+/* 表紙。演題は紺色の帯の下に揃え、下段に会名、日付、発表者を並べる。 */
+.reveal .slides section[data-state~="cover"] {
+  --page-inset: 0 80px;
+  background: linear-gradient(var(--navy) 60%, white 60%);
+}
+
+.reveal [data-state~="cover"] h2 {
+  height: 607px;
+  align-content: end;
+  margin-bottom: 53px;
+  font-size: 92px;
+  color: white;
+}
+
+.reveal [data-state~="cover"] p:first-of-type {
+  color: var(--navy);
+  font-size: 64px;
+  font-weight: 700;
+}
+
+.reveal .slides section[data-state~="cover"] p:nth-of-type(2) {
+  margin-top: -6px;
+  font-size: 50px;
+}
+
+.reveal .slides section[data-state~="cover"] p:nth-of-type(3) {
+  margin-top: 91px;
+}
+
+/* 章扉 */
+.reveal .slides section[data-state~="divider"] {
+  --page-inset: 0 60px 0 385px;
+  background: linear-gradient(to right, var(--navy) 25%, white 25%);
+  align-content: center;
+}
+
+.reveal [data-state~="divider"] h2 {
+  margin: 0;
+  font-size: 85px;
+}
+
+/* インラインコードと、Verso が型検査した Lean のコードブロック */
+.reveal .slides code {
+  font-family: var(--r-code-font);
+  font-size: .8em;
+}
+
+.reveal .slides :is(p, li) code {
+  background: #e6ebf0;
+  color: #f07800;
+  border-radius: .15em;
+  padding: .06em .38em;
+}
+
+.reveal .slides code.hl.lean.block {
+  --verso-code-keyword-color: #d73948;
+  --verso-code-keyword-weight: 400;
+  --verso-code-const-color: #4169e1;
+  --verso-code-var-color: #000;
+  --verso-code-var-style: normal;
+  --verso-code-font-family: var(--r-code-font);
+  font-size: .8em;
+  line-height: 1.41;
+  width: 100%;
+  max-width: 100%;
+  margin: 45px 0;
+  border-radius: .5em;
+  padding: .65em 1em;
+  box-shadow: none;
+  /* Verso sets the block background inline when switching slides. */
+  background: #e6ebf0 !important;
+}
+
+html.reveal-print .reveal .slides section:not(.stack) {
+  padding: var(--page-inset) !important;
+  print-color-adjust: exact;
+}
