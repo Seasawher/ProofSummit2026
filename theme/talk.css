@@ -55,6 +55,41 @@
 .reveal li::marker { color: var(--navy); }
 .reveal ul ul { list-style-type: "‣  "; }
 
+/* 質問と回答。折り返した行はラベルの右で揃える。 */
+.reveal .qa {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: baseline;
+  margin-block: 40px;
+  padding: 40px 32px;
+  line-height: 1.55;
+}
+
+.reveal .qa.question {
+  --qa-accent: #bf490d;
+  background: #fff2e6;
+  color: #752d0b;
+  font-size: 44px;
+  font-weight: 600;
+}
+
+.reveal .qa.answer {
+  --qa-accent: #1266a8;
+  background: #ebf5ff;
+  color: var(--navy);
+  font-size: 40px;
+}
+
+.reveal .qa > p {
+  color: var(--qa-accent);
+  font-size: 66px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.reveal .qa strong, .reveal .qa li::marker { color: var(--qa-accent); }
+.reveal .qa-body > * + * { margin-top: .5em; }
+
 /* 書影の位置を保ち、左の紹介文をその上端に揃える。 */
 .reveal .book-intro {
   display: grid;

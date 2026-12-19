@@ -1,6 +1,7 @@
 import VersoSlides
+import Slides.QA
 
-open VersoSlides
+open VersoSlides Talk
 
 #doc (Slides) "Lean 誤解ミュージアム" =>
 
@@ -137,6 +138,32 @@ state := some "divider"
 %%%
 state := some "divider"
 %%%
+
+# Lean でなぜ証明チェックができるのか
+
+:::question
+Lean でなぜ証明のチェックができるんですか？
+:::
+
+:::answer
+一言で言えば、カリー・ハワード同型対応に基づいて {html}`<br>`
+述語論理のチェックを型チェックに落とし込んでいます。
+
+こんな説明で理解できるのは既にわかっている人だけだというのは承知しているのですが、
+Leanが「プログラミング言語でもあり、証明支援系でもある」のは横着をしているわけではなくて、
+この２つは自然に両立できるんです。
+:::
+
+# Lean でなぜ証明チェックができるのか
+
+:::question
+Lean でなぜ証明のチェックができるんですか？
+:::
+
+:::answer
+
+:::
+
 
 # 夕方の本棚には何冊ある？
 
