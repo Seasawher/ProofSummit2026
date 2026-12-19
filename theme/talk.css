@@ -55,6 +55,30 @@
 .reveal li::marker { color: var(--navy); }
 .reveal ul ul { list-style-type: "‣  "; }
 
+/* 書影の位置を保ち、左の紹介文をその上端に揃える。 */
+.reveal .book-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  column-gap: 48px;
+  min-height: 700px;
+  align-content: center;
+  align-items: start;
+}
+
+.reveal .book-intro img { display: block; }
+
+/* 本文には横幅をすべて使い、QR コードだけを右下に寄せる。 */
+.reveal .fanbox-intro {
+  min-height: 750px;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.reveal .fanbox-intro img {
+  display: block;
+  margin-left: auto;
+}
+
 /* 「X から中継」では、投稿とその時だけ見せるコメントを同じ行に置く。 */
 .reveal .live-comments {
   display: grid;
