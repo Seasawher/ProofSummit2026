@@ -55,6 +55,26 @@
 .reveal li::marker { color: var(--navy); }
 .reveal ul ul { list-style-type: "‣  "; }
 
+/* 「X から中継」では、投稿とその時だけ見せるコメントを同じ行に置く。 */
+.reveal .live-comments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 56px;
+  align-items: center;
+  font-size: 40px;
+  text-wrap: balance;
+}
+
+.reveal .live-comments > .current-visible {
+  color: #2e7d32;
+  font-size: 38px;
+  font-weight: 700;
+  transition: none;
+}
+
+.reveal .live-comments > .current-visible::before { content: "/-\00a0"; }
+.reveal .live-comments > .current-visible::after { content: "\00a0-/"; }
+
 /* 本文ページの下端に、短い演題とイベント名を左右に分けて置く。 */
 .reveal .slides section::before,
 .reveal .slides section::after {

@@ -2,9 +2,9 @@ import VersoSlides
 
 open VersoSlides
 
-#doc (Slides) "図書室に残った本は何冊？" =>
+#doc (Slides) "Lean 誤解ミュージアム" =>
 
-# Lean で解いてみよう{html}`<br>`図書室に残った本は何冊？
+# Lean 誤解ミュージアム
 
 %%%
 state := some "cover"
@@ -12,15 +12,64 @@ state := some "cover"
 
 Proof Summit 2026
 
-2026 年 ○ 月 ○ 日
+2026 年 12 月 26 日
 
-山田 太郎
+井上 亜星
 
-# ある日の図書室
+# Lean 流行ってますね
 
-* 朝、本棚には 30 冊の本が並んでいました。
-* 昼休みに、子どもたちが 8 冊借りていきました。
-* 放課後には、昨日貸し出した本が 3 冊戻ってきました。
+アルポゲ先生がリーマン予想を証明して以来 {html}`<br>`
+Lean が大流行してますね
+
+# X から中継
+
+:::::::class "live-comments"
+:::::hstack
+:::fragment (index := 1)
+* Lean でバグを見つけました！
+:::
+:::fragment currentVisible (index := 1)
+よかったですね :)
+:::
+
+:::fragment (index := 2)
+* いますぐ Lean を使おう
+:::
+:::fragment currentVisible (index := 2)
+盛り上がってますね 👍
+:::
+
+:::fragment (index := 3)
+* いますぐ Lean をやめろ
+:::
+:::fragment currentVisible (index := 3)
+反発している人もいますね…
+:::
+
+:::fragment (index := 4)
+* Lean で作れば {html}`<br>` バグは根絶できる！
+:::
+:::fragment currentVisible (index := 4)
+強い主張～！ {html}`<br>`
+バグはゴキブリよりしぶといよ
+:::
+
+:::fragment (index := 5)
+* Lean は人間には読めない
+:::
+:::fragment currentVisible (index := 5)
+そんな悲しいこと言うなよ…
+:::
+
+:::fragment (index := 6)
+* 宇宙空間に浮かぶ猫に Lean について解説させる
+:::
+:::fragment currentVisible (index := 6)
+こっちも宇宙猫です {html}`<br>`
+地上に戻ってきて
+:::
+:::::
+:::::::
 
 # 本の数を計算してみよう
 
@@ -36,7 +85,8 @@ state := some "divider"
 def onShelf (start lent back : Nat) : Nat :=
   start - lent + back
 
-example : onShelf 30 8 3 = 25 := rfl
+example : onShelf 30 8 3 = 25 := by
+  rfl
 ```
 
 8 冊を引いてから 3 冊を足すと、答えは *25 冊* です。

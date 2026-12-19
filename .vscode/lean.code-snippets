@@ -1,0 +1,10 @@
+{
+  "break line": {
+    "scope": "lean,lean4",
+    "prefix": "br",
+    "body": [
+      "{html}`<br>`",
+    ],
+    "description": "insert a break line"
+  },
+}
