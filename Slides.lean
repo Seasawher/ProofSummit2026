@@ -3,9 +3,9 @@ import Slides.QA
 
 open VersoSlides Talk
 
-#doc (Slides) "Lean 誤解ミュージアム" =>
+#doc (Slides) "Lean にまつわる疑問や誤解を解く" =>
 
-# Lean 誤解ミュージアム
+# Lean にまつわる疑問や誤解を解く
 
 %%%
 state := some "cover"
