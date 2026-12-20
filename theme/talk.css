@@ -55,6 +55,9 @@
 .reveal li::marker { color: var(--navy); }
 .reveal ul ul { list-style-type: "‣  "; }
 
+/* 謝辞の箇条書きは行頭の位置を揃えたまま、名前だけを大きくする。 */
+.reveal .supporters-large > li > p { font-size: 72px; }
+
 /* 質問と回答。折り返した行はラベルの右で揃える。 */
 .reveal .qa {
   display: grid;

@@ -487,7 +487,7 @@ Lean を採用した自動証明の研究の中でも、2022年2月の Open AI �
 ではなぜ、コミュニティが活発だったのかと遡っていくと…。
 :::
 
-# なんで Lean?
+# なんで Lean？
 
 :::question
 なんで Lean が流行ったんだろう。なんか急に流行り出したよね？
@@ -499,3 +499,31 @@ Lean の開発者のレオナルド・デ・モウラ氏は、2020年12月から
 
 推測するしかないのですが、公式情報からできる妥当っぽい推測はこんな感じだと思います。
 :::
+
+# 謝辞
+
+%%%
+state := some "divider"
+%%%
+
+# Pixiv Fanbox の支援者様
+
+いつもありがとうございます
+
+:::class "supporters-large"
+* havia さん
+* toro さん
+:::
+
+* hosh さん
+* todaymint さん
+* k16.shikano さん
+* aclearworld さん
+* Marie Salzburg さん
+
+
+# ご清聴ありがとうございました
+
+%%%
+state := some "divider"
+%%%
