@@ -135,10 +135,15 @@
   font-size: 40px;
 }
 
+/* 回答を切り替えるページでは、長い回答がフッターにかからないよう上下の余白を詰める。 */
+.reveal section:has(> .qa.answer + .qa.answer) > .qa {
+  padding-block: 32px;
+}
+
 /* Reveal は表示済みの回答にも visible を残す。
    次の回答が出たら前の回答を隠し、未表示の後続回答も場所を取らないようにする。 */
 .reveal .qa.question ~ .qa.answer:has(+ .qa.answer.visible),
-.reveal .qa.question ~ .qa.answer + .qa.answer.fragment:not(.visible) {
+.reveal .qa.question ~ .qa.answer + .qa.answer:not(.visible) {
   display: none;
 }
 
