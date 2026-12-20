@@ -135,6 +135,13 @@
   font-size: 40px;
 }
 
+/* Reveal は表示済みの回答にも visible を残す。
+   次の回答が出たら前の回答を隠し、未表示の後続回答も場所を取らないようにする。 */
+.reveal .qa.question ~ .qa.answer:has(+ .qa.answer.visible),
+.reveal .qa.question ~ .qa.answer + .qa.answer.fragment:not(.visible) {
+  display: none;
+}
+
 .reveal .qa > p {
   color: var(--qa-accent);
   font-size: 66px;
