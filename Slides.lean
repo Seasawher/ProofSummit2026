@@ -355,7 +355,7 @@ unsafe def firstSomeAux (start : Nat) : α :=
   | some a => a
 
 /-- 数列 {as} が最初に some になる値を返す -/
-unsafe def firstSome := firstSomeAux as 0
+unsafe def firstSome : α := firstSomeAux as 0
 
 unsafe example : Empty := firstSome (fun _x => none)
 ```
@@ -382,4 +382,34 @@ partial def explode (n : Nat) : Nat :=
 /- 名前を定義に展開できなくなり証明に使えないだけで
 認められてはいる -/
 #reduce explode
+```
+
+この例のポイントは、`Nat` は空ではないということです
+
+# 停止しない再帰関数は証明に使えない?
+
+:::question
+今度こそわかったぞ！停止するとは限らない再帰関数は、仮に矛盾を導かないとしても、証明には使えなくなるんですね！
+:::
+
+:::answer
+*いいえ。* 停止するとは限らない再帰関数であっても、その性質を証明できるケースが存在します。
+:::
+
+# 停止しない再帰関数は証明に使えない?
+
+```lean -panel -stretch
+
+def findAux (P : Nat → Bool) (start : Nat) : Nat :=
+  if P start then
+    start
+  else
+    findAux P (start + 1)
+partial_fixpoint
+
+/-- 述語 P を満たす最小の自然数を求める -/
+def find (P : Nat → Bool) : Nat := findAux P 0
+
+/-- 最小の奇数は 1 -/
+example : find (fun n => n % 2 == 1) = 1 := by cbv
 ```
