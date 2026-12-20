@@ -311,16 +311,62 @@ example (t : A ∧ B) : B := t.right
 
 君も出家して Lean 修行をして悟りを得よう！
 
-# 夕方の本棚には何冊ある？
+# 証明支援系と他の言語の違い
 
-本棚に残る本の数を求める関数を `onShelf` とします。
+:::question
+今の話からするとカリー・ハワード同型対応って、 {html}`<br>`
+型がある全ての言語に適用されるのでは？
+じゃあ Haskell でも証明ができるってことだね？
+:::
+
+:::answer
+いいえ。Haskell の型システムは矛盾しているので、証明支援系としては使えません。
+なぜかというと、停止性チェッカーがなく、停止しない再帰を無制限に許すからです。
+
+「カリー・ハワード同型対応は Lean に限らない」という気づきそのものは正しいです。
+:::
+
+# 再帰に制限をかける理由
+
+:::question
+なんで停止しない再帰を無制限に許すと矛盾が生じるの？
+:::
+
+:::answer
+カリー・ハワード同型対応において矛盾 `False` に対応するのは空の型 `Empty` です。
+停止しない再帰を無制限に許すと、空の型の項まで作れてしまうので矛盾します。
+
+```lean -panel -stretch -keep
+unsafe def loop : Empty := loop
+```
+:::
+
+# 再帰に制限をかける理由
+
+`loop` の例はあまりに堂々巡りが過ぎてつまないので、 {html}`<br>`
+もっと実用的に登場しそうな例も挙げておきます
 
 ```lean -panel -stretch
-def onShelf (start lent back : Nat) : Nat :=
-  start - lent + back
+variable {α : Type} (as : Nat → Option α)
 
-example : onShelf 30 8 3 = 25 := by
-  rfl
+unsafe def firstSomeAux (start : Nat) : α :=
+  match as start with
+  | none => firstSomeAux (start + 1)
+  | some a => a
+
+/-- 数列 {as} が最初に some になる値を返す -/
+unsafe def firstSome := firstSomeAux as 0
+
+unsafe example : Empty := firstSome (fun _x => none)
 ```
 
-8 冊を引いてから 3 冊を足すと、答えは *25 冊* です。
+# 停止しない再帰関数は禁止？
+
+:::question
+なるほど！つまり、Lean では再帰関数はすべて停止する必要があって、停止しない再帰関数は書けないってことですね！
+:::
+
+:::answer
+*いいえ。* 停止しない再帰関数を「すべて」許すと矛盾しますが、停止しない再帰関数だからといって常に矛盾を導くわけではありません。
+停止しない再帰関数であって、認めても矛盾しないものが（たくさん）存在します。
+:::
