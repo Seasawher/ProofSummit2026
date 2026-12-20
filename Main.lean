@@ -5,6 +5,17 @@ import Slides
 open VersoSlides
 open Verso.BinFiles
 
+-- 各 # 見出しを1ページとして数える。表紙も総数に含め、番号だけ省く。
+private def numberSlides (doc : Verso.Doc.Part Slides) : Verso.Doc.Part Slides :=
+  let pages := doc.subParts.mapIdx fun i slide =>
+    if slide.metadata.bind (·.state) == some "cover" then slide
+    else
+      let number : Verso.Doc.Block Slides :=
+        .other (BlockExt.wrap #[("class", "page-number")])
+          #[.para #[.text s!"{i + 1} / {doc.subParts.size}"]]
+      { slide with content := slide.content.push number }
+  { doc with subParts := pages }
+
 -- フッターの左側は文書名、右側は表紙の最初の段落を使う。
 private def talkTheme (doc : Verso.Doc.Part Slides) : CustomTheme :=
   let event := Id.run do
@@ -39,4 +50,4 @@ def main : IO UInt32 :=
       progress := false
       transition := "none"
     })
-    (doc := doc)
+    (doc := numberSlides doc)

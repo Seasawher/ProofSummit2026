@@ -160,8 +160,20 @@
 .reveal .slides section::after {
   content: var(--event);
   right: 80px;
+  padding-right: 5.5em;
   text-align: left;
   border-color: #ccd8e2;
+}
+
+/* 章扉にも本文と同じ位置にページ番号を表示する。 */
+.reveal .slides section > .page-number {
+  position: absolute;
+  right: 80px;
+  bottom: 0;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  line-height: 44px;
+  color: var(--navy);
 }
 
 .reveal .slides section:is(.stack, [data-state~="cover"], [data-state~="divider"])::before,
