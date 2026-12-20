@@ -242,6 +242,42 @@
   background: #e6ebf0 !important;
 }
 
+/* 比較する2つのコードだけを縮小して、行の位置を揃える。 */
+.reveal .code-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: start;
+  margin-top: 42px;
+}
+
+/* 各列の先頭の段落をコード右上のタブにする。 */
+.reveal .code-comparison > .r-vstack > p {
+  align-self: flex-end;
+  margin-right: 18px;
+  min-width: 5em;
+  padding: .2em .65em;
+  border-radius: .3em .3em 0 0;
+  background: #000;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.reveal .slides .code-comparison code.hl.lean.block {
+  margin-top: 0;
+  font-size: 27px;
+  line-height: 1.55;
+  padding: 1em .7em;
+}
+
+.reveal .code-comparison .sort {
+  background: #ffe59a;
+  color: var(--navy);
+}
+
 html.reveal-print .reveal .slides section:not(.stack) {
   padding: var(--page-inset) !important;
   print-color-adjust: exact;

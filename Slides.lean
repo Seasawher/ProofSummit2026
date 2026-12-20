@@ -175,9 +175,141 @@ Leanが「プログラミング言語でもあり、証明支援系でもある�
 # CH 同型とは
 
 :::question
-カリー・ハワード同型対応ってなに？
+ごめんなさい、理解しようとはしてるんですけど、 {html}`<br>`
+でももう頭がパンクしちゃって…意味わかんなくって…。
 :::
 
+:::answer
+カリー・ハワード同型対応は悟りのようなところがあって、自分で書いてみるまではわからなくて当然だと思います。
+:::
+
+# CH 同型対応を書いてみよう
+
+プログラムの世界において、関数 `f : A → B` に引数 `a : A` を適用すると `B` の項が得られる
+
+```lean -panel -stretch
+variable (A B : Type) in
+
+/-- 関数 f : A → B は A の項を B に送る -/
+example (f : A → B) (a : A) : B :=
+  f a
+```
+
+# CH 同型対応を書いてみよう
+
+一方で論理の世界においては、`A → B` と `A` という仮定があるなら、`B` を結論してよい {html}`<br>`
+(モーダスポネンスと呼ばれる推論規則)
+
+```lean -panel -stretch
+variable (A B : Prop) in
+
+/-- A → B の証明 f に A の証明 a を適用すると、
+B の証明が得られる -/
+example (f : A → B) (a : A) : B :=
+  f a
+```
+
+# CH 同型対応を書いてみよう
+
+違う世界の話をしているようで、よく見ると形が全く同じ！
+
+:::::::class "code-comparison"
+:::::hstack
+:::vstack
+プログラム
+
+```lean -panel -stretch
+variable (A B : Type) in
+
+example (f : A → B) (a : A) : B :=
+  f a
+```
+:::
+
+:::vstack
+論理
+
+```lean -panel -stretch
+variable (A B : Prop) in
+
+example (f : A → B) (a : A) : B :=
+  f a
+```
+:::
+:::::
+:::::::
+
+カリーハワード同型対応が言っているのは、 {html}`<br>`
+これが偶然の一致ではないということ
+
+# CH 同型対応を書いてみよう
+
+再びプログラムの世界において。 {html}`<br>`
+直積型 `A × B` の項はタプル `(a, b)` であって {html}`<br>`
+そこから `A` の項と `B` の項をそれぞれ取り出せる。
+
+```lean -panel -stretch
+variable (A B : Type)
+
+/-- タプル t : A × B の第１成分を取り出すと、
+A の項が得られる -/
+example (t : A × B) : A := t.fst
+
+/-- タプル t : A × B の第２成分を取り出すと、
+B の項が得られる -/
+example (t : A × B) : B := t.snd
+```
+
+# CH 同型対応を書いてみよう
+
+一方論理の世界において。 {html}`<br>`
+「A かつ B」の証明 `t : A ∧ B` を既に得ているのであれば、そこから `A` の証明と `B` の証明がそれぞれ得られる。
+
+```lean -panel -stretch
+variable (A B : Prop)
+
+/-- A ∧ B ならば A -/
+example (t : A ∧ B) : A := t.left
+
+/-- A ∧ B ならば B -/
+example (t : A ∧ B) : B := t.right
+```
+
+# CH 同型対応を書いてみよう
+
+これまたコードの雰囲気が一致
+
+:::::::class "code-comparison"
+:::::hstack
+:::vstack
+プログラム
+
+```lean -panel -stretch
+variable (A B : Type)
+
+example (t : A × B) : A := t.fst
+
+example (t : A × B) : B := t.snd
+```
+:::
+
+:::vstack
+論理
+
+```lean -panel -stretch
+variable (A B : Prop)
+
+example (t : A ∧ B) : A := t.left
+
+example (t : A ∧ B) : B := t.right
+```
+:::
+:::::
+:::::::
+
+この調子で逐一全て対応している
+
+君も出家して Lean 修行をして悟りを得よう！
 
 # 夕方の本棚には何冊ある？
 
