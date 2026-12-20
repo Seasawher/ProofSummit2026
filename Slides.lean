@@ -343,7 +343,7 @@ unsafe def loop : Empty := loop
 
 # 再帰に制限をかける理由
 
-`loop` の例はあまりに堂々巡りが過ぎてつまないので、 {html}`<br>`
+`loop` の例はあまりに堂々巡りが過ぎてつまんないので、 {html}`<br>`
 もっと実用的に登場しそうな例も挙げておきます
 
 ```lean -panel -stretch
