@@ -1,5 +1,5 @@
 import VersoSlides
-import Slides.QA
+import Lib.QA
 
 open VersoSlides Talk
 

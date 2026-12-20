@@ -9,6 +9,7 @@ require «verso-slides»
     @ "218c01691939c35d094b48d82a6f5026a31eebe9"
 
 lean_lib Slides where
+  globs := #[.one `Slides, .submodules `Lib]
   allowNonModules := true
 
 input_dir themeFiles where
