@@ -9,3 +9,9 @@ Proof Summit 2026 用のスライドです。
 ```bash
 lake exe verso-serve _slides
 ```
+
+スライドのHTMLを更新するには以下を実行する。
+
+```bash
+lake exe slides
+```
