@@ -398,8 +398,9 @@ partial def explode (n : Nat) : Nat :=
 
 # 停止しない再帰関数は証明に使えない?
 
-```lean -panel -stretch
+以下は停止しないけど証明ができる例です
 
+```lean -panel -stretch
 def findAux (P : Nat → Bool) (start : Nat) : Nat :=
   if P start then
     start
@@ -413,3 +414,15 @@ def find (P : Nat → Bool) : Nat := findAux P 0
 /-- 最小の奇数は 1 -/
 example : find (fun n => n % 2 == 1) = 1 := by cbv
 ```
+
+# Lean は信頼できるのか
+
+:::question
+ソフトウェアにバグはつきものですよね。Lean の結果を数学者たちが信用しているのはどうして？
+:::
+
+:::answer
+その通りで、Lean も誤りを犯すことはありえます。
+それでも Lean が信頼できるとされているのは、「論理のチェックをする部分」が独立していて、十分人の目に曝されているからです。
+この「論理のチェックをする部分」を *カーネル(kernel)* といいます。
+:::
