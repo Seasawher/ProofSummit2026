@@ -1,6 +1,6 @@
 import VersoSlides
 
-open Verso Doc Elab
+open Verso Doc Elab ArgParse
 open Lean (quote)
 
 namespace Talk
@@ -15,7 +15,20 @@ private meta def qaBlock (kind label : String) : DirectiveExpanderOf Unit := fun
 /-- 質問を暖色で表示し、先頭に Q. を付ける。 -/
 @[directive] meta def question : DirectiveExpanderOf Unit := qaBlock "question" "Q."
 
-/-- 回答を寒色で表示し、先頭に A. を付ける。 -/
-@[directive] meta def answer : DirectiveExpanderOf Unit := qaBlock "answer" "A."
+structure AnswerArgs where
+  timing : Option Lean.Ident
+
+meta instance : FromArgs AnswerArgs DocElabM where
+  fromArgs := AnswerArgs.mk <$> (some <$> .positional `timing .ident <|> pure none)
+
+/-- 回答全体を次の送りで表示する。`:::answer sync` なら質問と同時に表示する。 -/
+@[directive] meta def answer : DirectiveExpanderOf AnswerArgs := fun args stxs => do
+  let block ← qaBlock "answer" "A." () stxs
+  match args.timing with
+  | none => ``(Block.other (VersoSlides.BlockExt.fragment none none) #[$block])
+  | some timing =>
+    unless timing.getId == `sync do
+      throwErrorAt timing "answer の引数には sync を指定するか、引数を省略してください"
+    return block
 
 end Talk
