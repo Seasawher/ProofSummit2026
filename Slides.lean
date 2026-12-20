@@ -1,7 +1,11 @@
 import VersoSlides
+import Lib.LeanBlock
 import Lib.QA
 
-open VersoSlides Talk
+open VersoSlides hiding lean
+open Talk
+
+set_option verso.slides.panel false
 
 #doc (Slides) "Lean にまつわる疑問や誤解を解く" =>
 
@@ -188,7 +192,7 @@ Leanが「プログラミング言語でもあり、証明支援系でもある�
 
 プログラムの世界において、関数 `f : A → B` に引数 `a : A` を適用すると `B` の項が得られる
 
-```lean -panel -stretch
+```lean
 variable (A B : Type) in
 
 /-- 関数 f : A → B は A の項を B に送る -/
@@ -201,7 +205,7 @@ example (f : A → B) (a : A) : B :=
 一方で論理の世界においては、`A → B` と `A` という仮定があるなら、`B` を結論してよい {html}`<br>`
 (モーダスポネンスと呼ばれる推論規則)
 
-```lean -panel -stretch
+```lean
 variable (A B : Prop) in
 
 /-- A → B の証明 f に A の証明 a を適用すると、
@@ -219,7 +223,7 @@ example (f : A → B) (a : A) : B :=
 :::vstack
 プログラム
 
-```lean -panel -stretch
+```lean
 variable (A B : Type) in
 
 example (f : A → B) (a : A) : B :=
@@ -230,7 +234,7 @@ example (f : A → B) (a : A) : B :=
 :::vstack
 論理
 
-```lean -panel -stretch
+```lean
 variable (A B : Prop) in
 
 example (f : A → B) (a : A) : B :=
@@ -249,7 +253,7 @@ example (f : A → B) (a : A) : B :=
 直積型 `A × B` の項はタプル `(a, b)` であって {html}`<br>`
 そこから `A` の項と `B` の項をそれぞれ取り出せる。
 
-```lean -panel -stretch
+```lean
 variable (A B : Type)
 
 /-- タプル t : A × B の第１成分を取り出すと、
@@ -266,7 +270,7 @@ example (t : A × B) : B := t.snd
 一方論理の世界において。 {html}`<br>`
 「A かつ B」の証明 `t : A ∧ B` を既に得ているのであれば、そこから `A` の証明と `B` の証明がそれぞれ得られる。
 
-```lean -panel -stretch
+```lean
 variable (A B : Prop)
 
 /-- A ∧ B ならば A -/
@@ -285,7 +289,7 @@ example (t : A ∧ B) : B := t.right
 :::vstack
 プログラム
 
-```lean -panel -stretch
+```lean
 variable (A B : Type)
 
 example (t : A × B) : A := t.fst
@@ -297,7 +301,7 @@ example (t : A × B) : B := t.snd
 :::vstack
 論理
 
-```lean -panel -stretch
+```lean
 variable (A B : Prop)
 
 example (t : A ∧ B) : A := t.left
@@ -337,7 +341,7 @@ example (t : A ∧ B) : B := t.right
 カリー・ハワード同型対応において矛盾 `False` に対応するのは空の型 `Empty` です。
 停止しない再帰を無制限に許すと、空の型の項まで作れてしまうので矛盾します。
 
-```lean -panel -stretch -keep
+```lean -keep
 unsafe def loop : Empty := loop
 ```
 :::
@@ -347,7 +351,7 @@ unsafe def loop : Empty := loop
 `loop` の例はあまりに堂々巡りが過ぎてつまんないので、 {html}`<br>`
 もっと実用的に登場しそうな例も挙げておきます
 
-```lean -panel -stretch
+```lean
 variable {α : Type} (as : Nat → Option α)
 
 unsafe def firstSomeAux (start : Nat) : α :=
@@ -376,7 +380,7 @@ unsafe example : Empty := firstSome (fun _x => none)
 
 以下に、停止するとは限らない再帰関数であって、認めても矛盾しないものの例を示します
 
-```lean -panel -stretch
+```lean
 partial def explode (n : Nat) : Nat :=
   1 + explode n
 
@@ -401,7 +405,7 @@ partial def explode (n : Nat) : Nat :=
 
 以下は停止しないけど証明ができる例です
 
-```lean -panel -stretch
+```lean
 def findAux (P : Nat → Bool) (start : Nat) : Nat :=
   if P start then
     start
