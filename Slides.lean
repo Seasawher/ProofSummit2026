@@ -5,7 +5,7 @@ open VersoSlides Talk
 
 #doc (Slides) "Lean にまつわる疑問や誤解を解く" =>
 
-# Lean にまつわる疑問や誤解を解く
+# Lean にまつわる {html}`<br>` 疑問や誤解を解く
 
 %%%
 state := some "cover"
@@ -15,6 +15,7 @@ Proof Summit 2026
 
 2026 年 12 月 26 日
 
+Proxima Technology / 理研AIP {html}`<br>`
 井上 亜星
 
 # Lean 流行ってますね
@@ -524,6 +525,12 @@ state := some "divider"
 * *Marie Salzburg* さん
 :::::
 :::::::
+
+# 運営様
+
+* 素敵な会を開催してくださりありがとうございます
+
+* 私に発表を依頼してくださりありがとうございます
 
 # ご清聴ありがとうございました
 
