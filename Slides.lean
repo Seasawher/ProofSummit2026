@@ -508,19 +508,22 @@ state := some "divider"
 
 # Pixiv Fanbox の支援者様
 
-いつもありがとうございます
+いつもありがとうございます。
 
+:::::::class "honor-board"
+:::::vstack
 :::class "supporters-large"
-* havia さん
-* toro さん
+* *havia* さん
+* *toro* さん
 :::
 
-* hosh さん
-* todaymint さん
-* k16.shikano さん
-* aclearworld さん
-* Marie Salzburg さん
-
+* *hosh* さん
+* *todaymint* さん
+* *k16.shikano* さん
+* *aclearworld* さん
+* *Marie Salzburg* さん
+:::::
+:::::::
 
 # ご清聴ありがとうございました
 

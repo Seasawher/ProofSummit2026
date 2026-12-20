@@ -55,8 +55,60 @@
 .reveal li::marker { color: var(--navy); }
 .reveal ul ul { list-style-type: "‣  "; }
 
-/* 謝辞の箇条書きは行頭の位置を揃えたまま、名前だけを大きくする。 */
-.reveal .supporters-large > li > p { font-size: 72px; }
+/* 謝辞の芳名板。上下の段で同じ幅の銘板を2列ずつ並べる。 */
+.reveal .honor-board {
+  --brass: linear-gradient(112deg, #c39546, #f4d889 22%, #fff0b8 37%, #dab15f 70%, #eed18d);
+  --silver: linear-gradient(112deg, #a6aeb8, #e2e7ec 22%, #f9fbfd 36%, #bac2cc 72%, #e4e9ee);
+  box-sizing: border-box;
+  align-items: stretch;
+  gap: 16px;
+  margin-top: 72px;
+  padding: 38px;
+  border: 28px solid;
+  border-color: #423531 #291f1c #211916 #342824;
+  background: linear-gradient(105deg, #bdb8b0, #e3dfd7 32%, #ccc7bf 85%);
+  box-shadow: 0 0 0 3px #1d1715, 0 10px 18px #291d1630,
+    inset 0 0 0 3px #af8c51, inset 0 0 0 8px #30241f, inset 0 5px 18px 5px #24160e77;
+  font-family: Georgia, "Times New Roman", "Yu Mincho", "Hiragino Mincho ProN", var(--r-main-font);
+  text-align: center;
+}
+
+.reveal .honor-board ul {
+  --metal: var(--silver);
+  --bevel: #43506166;
+  color: #1d2834;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(114px, auto);
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.reveal .honor-board .supporters-large {
+  --metal: var(--brass);
+  --bevel: #60381665;
+  color: #321d12;
+  grid-auto-rows: minmax(144px, auto);
+}
+
+/* 奇数名のときだけ、最後の右側に無記名の銘板を置く。 */
+.reveal .honor-board ul:has(> li:last-child:nth-child(odd))::after {
+  content: "";
+}
+
+.reveal .honor-board li,
+.reveal .honor-board ul::after {
+  display: grid;
+  place-content: center;
+  background: repeating-linear-gradient(0deg, #fff1 0 1px, #40240808 1px 3px), var(--metal);
+  text-shadow: 0 1px 0 #ffffff9c;
+  box-shadow: inset 0 2px 1px #fff9, inset 0 -3px 1px var(--bevel), 0 3px 5px #291a1452;
+}
+
+.reveal .honor-board li p { font-size: 30px; }
+.reveal .honor-board li strong { color: inherit; font-size: 46px; }
+.reveal .honor-board .supporters-large strong { font-size: 72px; }
 
 /* 質問と回答。折り返した行はラベルの右で揃える。 */
 .reveal .qa {
