@@ -55,6 +55,15 @@
 .reveal li::marker { color: var(--navy); }
 .reveal ul ul { list-style-type: "‣  "; }
 
+/* 絵文字は周囲の文字に合わせて、行内に収める。 */
+.reveal .slides img.emoji {
+  display: inline-block;
+  height: 1.15em;
+  width: auto;
+  margin: 0;
+  vertical-align: -.18em;
+}
+
 /* 謝辞の芳名板。上下の段で同じ幅の銘板を2列ずつ並べる。 */
 .reveal .honor-board {
   --brass: linear-gradient(112deg, #c39546, #f4d889 22%, #fff0b8 37%, #dab15f 70%, #eed18d);

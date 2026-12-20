@@ -1,4 +1,5 @@
 import VersoSlides
+import Lib.Emoji
 import Lib.LeanBlock
 import Lib.QA
 
@@ -35,14 +36,14 @@ Lean が大流行してますね
 * Lean でバグを見つけました！
 :::
 :::fragment currentVisible (index := 1)
-よかったですね :)
+よかったですね :meow-thumbsup:
 :::
 
 :::fragment (index := 2)
 * いますぐ Lean を使おう
 :::
 :::fragment currentVisible (index := 2)
-盛り上がってますね 👍
+盛り上がってますね :meow-thumbsup:
 :::
 
 :::fragment (index := 3)
@@ -68,11 +69,10 @@ Lean が大流行してますね
 :::
 
 :::fragment (index := 6)
-* 宇宙空間に浮かぶ猫に Lean について解説させてみた
+* AI は間違えないし Lean は要らない
 :::
 :::fragment currentVisible (index := 6)
-こっちも宇宙猫です {html}`<br>`
-地上に戻ってきて
+違う世界の人だ…
 :::
 :::::
 :::::::
@@ -91,7 +91,7 @@ Lean が大流行してますね
 * 典型的なよくある疑問や誤解に {html}`<br>`
   答えていきます
 
-* 「Lean、よくわからんが流行ってるぅ...😵‍💫」から {html}`<br>`
+* 「Lean、よくわからんが流行ってるぅ… :meow-dizzy:」から {html}`<br>`
   ステップアップしましょう
 
 # 自己紹介
