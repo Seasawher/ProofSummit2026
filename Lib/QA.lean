@@ -13,13 +13,15 @@ private meta def qaBlock (kind label : String) : DirectiveExpanderOf Unit := fun
     Block.other (VersoSlides.BlockExt.wrap #[("class", "qa-body")]) #[$body,*]])
 
 /-- 質問を暖色で表示し、先頭に Q. を付ける。 -/
-@[directive] meta def question : DirectiveExpanderOf Unit := qaBlock "question" "Q."
+@[directive]
+meta def question : DirectiveExpanderOf Unit := qaBlock "question" "Q."
 
 /--
 回答全体を次の送りで表示する。
 質問の直後に `:::answer` を並べると、送るたびに回答が切り替わる。
 -/
-@[directive] meta def answer : DirectiveExpanderOf Unit := fun () stxs => do
+@[directive]
+meta def answer : DirectiveExpanderOf Unit := fun () stxs => do
   let block ← qaBlock "answer" "A." () stxs
   ``(Block.other (VersoSlides.BlockExt.fragment none none) #[$block])
 
