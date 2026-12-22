@@ -5,7 +5,7 @@ import Slides
 open VersoSlides
 open Verso.BinFiles
 
--- 各 # 見出しを1ページとして数える。表紙も総数に含め、番号だけ省く。
+-- `#` 見出しと %next% で始まる各スライドを数える。表紙も総数に含め、番号だけ省く。
 private def numberSlides (doc : Verso.Doc.Part Slides) : Verso.Doc.Part Slides :=
   let pages := doc.subParts.mapIdx fun i slide =>
     if slide.metadata.bind (·.state) == some "cover" then slide

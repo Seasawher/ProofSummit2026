@@ -1,6 +1,7 @@
 import VersoSlides
 import Lib.Emoji
 import Lib.LeanBlock
+import Lib.NextSlide
 import Lib.QA
 
 open VersoSlides hiding lean
@@ -100,7 +101,7 @@ Lean が大流行してますね
 state := some "divider"
 %%%
 
-# 自己紹介
+%next%
 
 :::::class "book-intro"
 :::hstack
@@ -112,7 +113,7 @@ state := some "divider"
 :::
 :::::
 
-# 自己紹介
+%next%
 
 :::::class "fanbox-intro"
 :::vstack
@@ -128,7 +129,7 @@ state := some "divider"
 :::
 :::::
 
-# 自己紹介
+%next%
 
 - Proxima Technology 所属
   - 制御の会社です
@@ -185,7 +186,7 @@ Leanが「プログラミング言語でもあり、証明支援系でもある�
 それぞれ対応します。
 :::
 
-# CH 同型とは
+%next%
 
 :::question
 え、命題が型…？「ならば」は関数…？ {html}`<br>`
@@ -208,7 +209,7 @@ example (f : A → B) (a : A) : B :=
   f a
 ```
 
-# CH 同型対応を書いてみよう
+%next%
 
 一方で論理の世界においては、`A → B` と `A` の２つの仮定があるなら、`B` を結論してよい {html}`<br>`
 (モーダスポネンスと呼ばれる推論規則)
@@ -222,7 +223,7 @@ example (f : A → B) (a : A) : B :=
   f a
 ```
 
-# CH 同型対応を書いてみよう
+%next%
 
 違う世界の話をしているようで、よく見ると形が全く同じ！
 
@@ -255,7 +256,7 @@ example (f : A → B) (a : A) : B :=
 カリーハワード同型対応が言っているのは、 {html}`<br>`
 これが偶然の一致ではないということ
 
-# CH 同型対応を書いてみよう
+%next%
 
 再びプログラムの世界において。 {html}`<br>`
 直積型 `A × B` の項はタプル `(a, b)` であって {html}`<br>`
@@ -273,7 +274,7 @@ B の項が得られる -/
 example (t : A × B) : B := t.snd
 ```
 
-# CH 同型対応を書いてみよう
+%next%
 
 一方論理の世界において。 {html}`<br>`
 「A かつ B」の証明 `t : A ∧ B` を既に得ているのであれば、そこから `A` の証明と `B` の証明がそれぞれ得られる。
@@ -288,7 +289,7 @@ example (t : A ∧ B) : A := t.left
 example (t : A ∧ B) : B := t.right
 ```
 
-# CH 同型対応を書いてみよう
+%next%
 
 これまたコードの雰囲気が一致
 
@@ -354,7 +355,7 @@ unsafe def loop : Empty := loop
 ```
 :::
 
-# 再帰に制限をかける理由
+%next%
 
 `loop` の例はあまりに堂々巡りが過ぎてつまんないので、 {html}`<br>`
 もっと実用的に登場しそうな例も挙げておきます
@@ -384,7 +385,7 @@ unsafe example : Empty := firstSome (fun _x => none)
 停止しない再帰関数であって、認めても矛盾しないものが（たくさん）存在します。
 :::
 
-# 停止しない再帰関数は禁止？
+%next%
 
 以下に、停止するとは限らない再帰関数であって、認めても矛盾しないものの例を示します
 
@@ -409,7 +410,7 @@ partial def explode (n : Nat) : Nat :=
 *いいえ。* 停止するとは限らない再帰関数であっても、その性質を証明できるケースが（たくさん）存在します。
 :::
 
-# 停止しない再帰関数は証明に使えない?
+%next%
 
 以下は停止しないけど証明ができる例です
 
