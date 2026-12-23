@@ -538,6 +538,7 @@ Lean の開発者のレオナルド・デ・モウラ氏は、2020年12月から
 * *k16.shikano* さん
 * *aclearworld* さん
 * *Marie Salzburg* さん
+* *sanami* さん
 :::::
 :::::::
 
