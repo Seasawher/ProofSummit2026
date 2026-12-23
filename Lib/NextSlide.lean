@@ -14,12 +14,13 @@ meta def nextSlide : PartCommand
     unless (← readThe DocElabContext).genre.isConstOf ``VersoSlides.Slides do
       throwUnsupportedSyntax
     let some pos := v.stx.raw.getPos? | throwUnsupportedSyntax
-    -- 小見出しがあっても、スライドの見出し（#）まで戻る。
-    PartElabM.closePartsUntil 2 pos
+    -- ### 以下の小見出しを閉じ、# または ## の見出しを引き継ぐ。
+    PartElabM.closePartsUntil 3 pos
     let slide := (← getThe PartElabM.State).partContext
     if slide.level == 0 then
       throwErrorAt v.stx "%next% の前にスライドの見出し（#）が必要です"
-    PartElabM.closePartsUntil 1 pos
+    -- # の直後でも、次のページは ## と同じ通常スライドにする。
+    PartElabM.closePartsUntil 2 pos
     PartElabM.push {
       rangeSyntax := v.stx
       selectionSyntax := v.stx
