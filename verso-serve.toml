@@ -1,0 +1,3 @@
+[[mounts]]
+path = "/"
+dir = "_slides"
