@@ -47,7 +47,16 @@ private def shareMetadata (doc : Verso.Doc.Part Slides) : Array Lean.Html :=
     html%{<meta name="twitter:card" content="summary_large_image" />}
   ]
 
--- 各 # 見出しを1ページとして数える。表紙も総数に含め、番号だけ省く。
+-- # は区切り、## と %next% は通常スライド。表紙など明示された state を優先する。
+private def flattenSlides (doc : Verso.Doc.Part Slides) : Verso.Doc.Part Slides :=
+  let pages := doc.subParts.flatMap fun part =>
+    let metadata : SlideMetadata := part.metadata.getD {}
+    let metadata := { metadata with state := metadata.state <|> some "divider" }
+    let first : Verso.Doc.Part Slides := { part with metadata := some metadata, subParts := #[] }
+    #[first] ++ part.subParts
+  { doc with subParts := pages }
+
+-- 表紙も総数に含め、番号だけ省く。
 private def numberSlides (doc : Verso.Doc.Part Slides) : Verso.Doc.Part Slides :=
   let pages := doc.subParts.mapIdx fun i slide =>
     if slide.metadata.bind (·.state) == some "cover" then slide
@@ -80,7 +89,7 @@ private def talkTheme (doc : Verso.Doc.Part Slides) : CustomTheme :=
   }
 
 def main : IO UInt32 :=
-  let doc := %doc Slides
+  let doc := flattenSlides (%doc Slides)
   slidesMain
     (config := {
       theme := .custom (talkTheme doc)
